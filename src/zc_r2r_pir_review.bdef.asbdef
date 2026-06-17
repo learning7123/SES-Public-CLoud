@@ -1,0 +1,20 @@
+projection implementation in class ZBP_C_R2R_PIR_REVIEW unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+define behavior for ZC_R2R_PIR_REVIEW alias ZcR2rPirReview
+extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+}

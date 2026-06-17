@@ -1,0 +1,19 @@
+managed implementation in class ZCL_BP_R2R_PIR_APPR unique;
+strict ( 1 );
+//with draft;
+define behavior for ZI_R2R_PIR_REG alias PIRAPP
+persistent table zr2r_pir_details
+lock master
+authorization master ( instance )
+etag master lastchangedat
+{
+  // Standard entity handling for approval - NO CRUD operations
+  field ( numbering : managed ) PirUuid;
+  field ( readonly ) ProjectId, CreatedBy, CreatedOn, LastChangedAt;
+
+  // Custom actions for approval workflow based on the provided image
+  action ( features : instance ) approve parameter Z_R2R_PIR_Param result [1] $self; // Corresponds to "Submit" or "Request to Approve"
+  action ( features : instance ) reject parameter Z_R2R_PIR_Param result [1] $self; // Corresponds to "Reject"
+  action ( features : instance ) RequestAdditionalDetail
+    parameter Z_R2R_PIR_Param result [1] $self; // This action is available but not explicitly on a button in the image.
+}

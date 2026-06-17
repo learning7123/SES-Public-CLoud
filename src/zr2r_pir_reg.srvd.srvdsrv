@@ -1,0 +1,20 @@
+@EndUserText.label: 'PIR Registration Service'
+define service ZR2R_PIR_REG {
+  expose ZC_R2R_PIR_REG;
+  expose I_CostCenter;
+  expose I_CompanyCode;
+  expose I_Currency;
+  expose I_BusinessUserVH;
+  expose ZI_R2R_PRJtyp;
+  expose ZI_R2R_PIRSUB;
+  expose ZI_R2R_domvalue;
+  expose ZC_r2r_pir_att;
+  expose zc_r2r_PRJtype   as ProjectType;
+  expose ZC_R2R_yesno     as YesNo;
+  expose ZC_R2R_PIR_DEP;
+  expose ZC_R2R_PIR_TEAM;
+  expose ZC_R2R_PIR_OUT;
+  expose ZC_R2R_PIR_FINAL;
+  expose ZC_R2R_PIR_SES;
+  expose ZC_R2R_PIR_CODE;
+}

@@ -1,0 +1,445 @@
+@EndUserText.label: 'PIR Registration'
+ @UI.headerInfo.title.value: 'ProjectID'
+ @UI.headerInfo.description.value: 'ProjectID'
+@Metadata.layer: #CORE
+@UI: { headerInfo: {
+        typeName: 'Project Initiation Request',
+        typeNamePlural: 'Project Initiation Requests'
+
+       
+        
+      }
+    }
+@Search.searchable: true
+annotate entity ZC_R2R_PIR_REG with
+{
+  // Facets for the Object Page layout
+  @UI.facet: [
+  {
+      label: 'Quick Info',
+      id: 'MessageStripFacet',
+      targetQualifier: '@UI.ExtensionPoint#MessageFacet',
+//      Target: '@UI.ExtensionPoint#MessageFacet',
+      position: 10
+    }
+    ,{
+            id: 'ProjectRequest',
+            position: 10,
+            label: 'Project Initiation Request',
+            type: #COLLECTION
+            },
+            {
+            id: 'BasicDetails',
+            parentId: 'ProjectRequest',
+            purpose: #STANDARD,
+            position: 10,
+            label: 'Basic Details',
+            type: #FIELDGROUP_REFERENCE,
+            targetQualifier: 'BASIC'
+ 
+            },
+            {
+            id: 'CapExInfo',
+            position: 20,
+            label: 'Additional CapEx Information',
+            type: #COLLECTION,
+           hidden: #( IsProjectType )
+            
+            },
+            {
+            id: 'CapExBasicDetails',
+            parentId: 'CapExInfo',
+            purpose: #STANDARD,
+            position: 10,
+            label: 'CapEx Details',
+            type: #FIELDGROUP_REFERENCE,
+            targetQualifier: 'CAPEX',
+            hidden: #( IsProjectType )
+            },
+            {
+            id: 'AdditionalCustomerInfo',
+            position: 30,
+            label: 'Additional Customer Related Information',
+            type: #COLLECTION,
+            
+            hidden: #( IsCustomerType )
+            },
+ 
+            { 
+            id: 'AdditionalCustomerDetails',
+            parentId: 'AdditionalCustomerInfo',
+            purpose: #STANDARD,
+            position: 10,
+            label: 'Additional Customer Related Information',
+            type: #FIELDGROUP_REFERENCE,
+            targetQualifier: 'CUSTOMER',
+            hidden: #( IsCustomerType )
+            },
+            {
+            id: 'Attachments',
+             purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Attachment', // Differentiating between _attach and _attachment
+      position: 40,
+            targetElement: '_Attachments'
+            }]
+
+  // Key fields and basic information
+  @UI.lineItem: [{ position: 10, importance: #HIGH },
+   {  type:#FOR_ACTION, dataAction: 'Reject', label : 'Reject' },
+     {  type:#FOR_ACTION, dataAction: 'Approve', label : 'Approve ' },
+   {  type:#FOR_ACTION, dataAction: 'RequestAdditionalDetail', label : 'RequestAdditionalDetail ' }]
+   
+      @UI.fieldGroup: [{ type: #STANDARD, position: 10, qualifier: 'BASIC', label: 'Project ID'  }]
+  @EndUserText.label: 'Project ID'
+  @Search.defaultSearchElement: true
+  
+ // @UI.hidden : true
+  ProjectID;
+
+  @UI.lineItem: [{ position: 20 }]
+     
+
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 20, qualifier: 'BASIC', label: 'Project Name' }]
+  @EndUserText.label: 'Project Name'
+  @Search.defaultSearchElement: true
+  ProjectName;
+
+  // Fields for the "General Information" facet
+  @UI.lineItem: [{ position: 30 }]
+   @UI.fieldGroup: [{ type: #STANDARD, position: 30, qualifier: 'BASIC', label: 'Requested For' }]
+  @EndUserText.label: 'Requested For'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BusinessUserVH', element: 'UserID' } }]
+  RequestedFor;
+
+  @UI.lineItem: [{ position: 40  }]
+    @UI.fieldGroup: [{ type: #STANDARD, position: 40, qualifier: 'BASIC', label: 'Project Type' }]
+  @EndUserText.label: 'Project Type'
+  @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_PRJTYPE', element: 'Value' } }]
+
+   @UI.textArrangement: #TEXT_ONLY
+
+  ProjectType;
+
+  @UI.lineItem: [{ position: 50 }]
+   @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]   
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 50, qualifier: 'BASIC', label: 'Is it customer related?' }]
+  @EndUserText.label: 'Is it customer related?'
+   @UI.textArrangement: #TEXT_ONLY
+  CustomerRelated;
+
+  @UI.lineItem: [{ position: 60 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_CompanyCode', element: 'CompanyCode' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 60, qualifier: 'BASIC', label: 'Entity' }]
+  @EndUserText.label: 'Entity'
+  Entity;
+
+  @UI.lineItem: [{ position: 70 }]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZC_R2R_PIR_DEP', element: 'Value' }
+}]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 70, qualifier: 'BASIC', label: 'Department' }]
+  @EndUserText.label: 'Department'
+   @UI.textArrangement: #TEXT_ONLY
+  Department;
+
+//  @UI.lineItem: [{ position: 70 }]
+//  @UI.fieldGroup: [{ type: #STANDARD, position: 70, qualifier: 'BASIC', label: 'Department' }]
+//  @EndUserText.label: 'Department'
+//  DeptDesc;
+
+
+  @UI.lineItem: [{ position: 80 }]
+  @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_PIR_TEAM', element: 'Value' }
+, additionalBinding: [{ element: 'Department' , localElement: 'Department' }]  }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 80, qualifier: 'BASIC', label: 'Team' }]
+  @EndUserText.label: 'Team'
+   @UI.textArrangement: #TEXT_ONLY
+  Team;
+  
+//    @UI.lineItem: [{ position: 80 }]
+//  @UI.fieldGroup: [{ type: #STANDARD, position: 80, qualifier: 'BASIC', label: 'Team' }]
+//  @EndUserText.label: 'Team'
+//  TeamDesc;
+
+  @UI.lineItem: [{ position: 90 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 90, qualifier: 'BASIC', label: 'Project Manager (First Approver)' }]
+  @EndUserText.label: 'Project Manager (First Approver)'
+    @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BusinessUserVH', element: 'UserID' } }]
+   @UI.textArrangement: #TEXT_ONLY
+  ProjectManager;
+
+  @UI.lineItem: [{ position: 100 }]
+    @Consumption.valueHelpDefinition: [{ entity: { name: 'I_BusinessUserVH', element: 'UserID' } }]
+  
+    @UI.fieldGroup: [{ type: #STANDARD, position: 100, qualifier: 'BASIC', label: 'Cost Center Owner (Second Approver)' }]
+  @EndUserText.label: 'Cost Center Owner (Second Approver)'
+  @UI.textArrangement: #TEXT_ONLY
+  SecondApprover;
+
+  @UI.lineItem: [{ position: 110 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_CostCenter', element: 'CostCenter' } }]
+    @UI.fieldGroup: [{ type: #STANDARD, position: 110, qualifier: 'BASIC', label: 'Cost Center' }]
+  @EndUserText.label: 'Cost Center'
+  CostCenter;
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 10, qualifier: 'BASIC', label: 'Project Description' }]
+  @EndUserText.label: 'Project Description'
+// @UI.multiLineText: true
+  ProjectDescription;
+
+  @UI.lineItem: [{ position: 130 }]
+    @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 130, qualifier: 'BASIC', label: 'Part of Existing Project' }]
+  @EndUserText.label: 'Part of Existing Project'
+   @UI.textArrangement: #TEXT_ONLY
+  PartOfExistingProject;
+
+
+  @UI.lineItem: [{ position: 130 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 130, qualifier: 'BASIC', label: 'WBS Elelement' }]
+ @Consumption.valueHelpDefinition: [{ entity:{name: 'I_EntProjWrkBrkdwnStrucElmntVH', element: 'WBSElementInternalID' } }]
+ 
+  @EndUserText.label: 'WBS Element'
+  @UI.hidden : #( IsExistingType )
+  WBSElement;
+  @UI.lineItem: [{ position: 140 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 140, qualifier: 'BASIC', label: 'Ticket creation date' }]
+  @EndUserText.label: 'Ticket creation date'
+  TicketCreatedDate;
+
+  @UI.lineItem: [{ position: 150 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 150, qualifier: 'BASIC', label: 'Expected In-Service Date' }]
+  @EndUserText.label: 'Expected In-Service Date'
+  ExpectedInServiceDate;
+
+  @UI.lineItem: [{ position: 160 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Currency', element: 'Currency' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 160, qualifier: 'BASIC', label: 'Budget Amount' }]
+  @EndUserText.label: 'Budget Amount'
+  BudgetAmount;
+
+//@UI.fieldGroup: [{ type: #STANDARD, position: 170, qualifier: 'BASIC', label: 'Currency' }]
+//  @EndUserText.label: 'Currency'
+//  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Currency', element: 'Currency' } }]
+//  //@UI.required: true
+//  Currency1;
+
+  @UI.lineItem: [{ position: 180 }]
+  @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+    @UI.fieldGroup: [{ type: #STANDARD, position: 180, qualifier: 'BASIC', label: 'Included in the approved budget for the current year?' }]
+  @EndUserText.label: 'Included in the approved budget for the current year?'
+   @UI.textArrangement: #TEXT_ONLY
+  BudgIncl;
+
+  @UI.lineItem: [{ position: 190 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 190, qualifier: 'BASIC', label: 'Any other information you want to share with us?' }]
+  @EndUserText.label: 'Any other information you want to share with us?'
+ // @UI.multiLineText: true
+  Information;
+
+
+  // Fields for "Additional CapEx Information" facet
+  @UI.lineItem: [{ position: 200 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 10, qualifier: 'CAPEX', label: 'Will the project cost, fixed, result in the creation of tangible assets?' }]
+  @EndUserText.label: 'Will the project cost, fixed, result in the creation of tangible assets?'
+  @UI.hidden: #( IsProjectType )
+   @UI.textArrangement: #TEXT_ONLY
+  AssetTouched;
+
+  @UI.lineItem: [{ position: 210 }]
+   @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_PIR_OUT', element: 'Value' } }]     
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 20, qualifier: 'CAPEX', label: 'What is the project outcome?' }]
+  @EndUserText.label: 'What is the project outcome?'
+  @UI.hidden: #( IsProjectType )
+   @UI.textArrangement: #TEXT_ONLY
+  ProjectOutcome;
+
+  @UI.lineItem: [{ position: 220 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 30, qualifier: 'CAPEX', label: 'Will it be used for more than one year?' }]
+  @EndUserText.label: 'Will it be used for more than one year?'
+  @UI.hidden: #( IsProjectType )
+  @UI.textArrangement: #TEXT_ONLY
+  VmInvolved;
+
+  @UI.lineItem: [{ position: 230 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 40, qualifier: 'CAPEX', label: 'For how many years do we expect the asset to be used?' }]
+  @EndUserText.label: 'For how many years do we expect the asset to be used?'
+  @UI.hidden: #( IsOneyearType )
+ 
+  UsageSpan;
+
+  // Fields for "Additional Customer Related Information"
+  @UI.lineItem: [{ position: 240 }]
+    @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 10, qualifier: 'CUSTOMER', label: 'Is there a related SES-TN number?' }]
+  @EndUserText.label: 'Is there a related SES-TN number?'
+   @UI.hidden: #( IsCustomerType )
+     @UI.textArrangement: #TEXT_ONLY
+  
+  ExstTN;
+
+  @UI.lineItem: [{ position: 250 }]
+  @UI.fieldGroup: [{ type: #STANDARD, position: 20, qualifier: 'CUSTOMER', label: 'Provide the SES-TN number' }]
+  @EndUserText.label: 'Provide the SES-TN number'
+ //   @UI.textArrangement: #TEXT_ONLY
+  @UI.hidden: #( IsSESType )
+  SesTN;
+
+  @UI.lineItem: [{ position: 260 }]
+    @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 30, qualifier: 'CUSTOMER', label: 'Has the customer contract been signed yet?' }]
+ 
+  @EndUserText.label: 'Has the customer contract been signed yet?'
+    @UI.hidden: #( IsCustomerType )
+     @UI.textArrangement: #TEXT_ONLY
+  CustContSign;
+
+  @UI.lineItem: [{ position: 270 }]
+    @Consumption.filter : { selectionType: #SINGLE }
+@Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.fieldGroup: [{ type: #STANDARD, position: 40, qualifier: 'CUSTOMER', label: 'Is this relating to Pre Sales Activities?' }]
+  @EndUserText.label: 'Is this relating to Pre Sales Activities?'
+    @UI.hidden: #( IsCustomerType )
+     @UI.textArrangement: #TEXT_ONLY
+  PreSales;
+
+  
+  // Unannotated fields
+//  piruuid;
+//  SubType;
+//  Department;
+//  DeptDesc;
+//  Team;
+//  TeamDesc;
+//  ProjectManager;
+//  SecondApprover;
+//  CostCenter;
+//  StartDate;
+//  ExpectedInServiceDate;
+//  BudgetAmount;
+//  Currency;
+//  BudgIncl;
+//  Information;
+//  AssetTouched;
+//  AssetLocation;
+//  ProjectOutcome;
+//  PartOfExistingProject;
+//  IntEmployee;
+//  ExstTN;
+//  SesTN;
+//  RelCP;
+//  CPWBSElement;
+//  PreSales;
+//  ProfitSegment;
+//  Status;
+//  FPReviewer;
+//  CoreReviewer;
+//  Lifecycle;
+//  CreatedBy;
+//  ChangedBy;
+//  ChangedOn;
+//  CustomerRelated;
+@UI.fieldGroup: [{ type: #STANDARD, position: 40, qualifier: 'CAPEX', label: 'Is the code you are working on written by SES (fully self-developed code) or is this a ready solution for which configuration is needed?' }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_PIR_SES', element: 'Value' } }]     
+  @UI.hidden: #( IsAssetType )
+   @UI.textArrangement: #TEXT_ONLY
+  CodeText;
+ 
+@UI.fieldGroup: [{ type: #STANDARD, position: 41, qualifier: 'CAPEX', label: 'Is it “Software-as-a-Service”?' }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_YESNO', element: 'Value' } }]
+  
+  @UI.hidden: #( IsAssetType )
+   @UI.textArrangement: #TEXT_ONLY
+  SAAS;
+
+@UI.fieldGroup: [{ type: #STANDARD, position: 42, qualifier: 'CAPEX', label: 'Does SES gain control over the resulting asset?' }]
+  @UI.hidden: #( IsAssetType )
+  
+  ResultAsset;
+
+@UI.fieldGroup: [{ type: #STANDARD, position: 43, qualifier: 'CAPEX', label: 'Will the equipment be assembled at its final location?.' }]
+  @UI.hidden: #( IsAsset2Type )
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_PIR_FINAL', element: 'Value' } }]
+  
+   @UI.textArrangement: #TEXT_ONLY
+  AssemblyLoc;
+@UI.fieldGroup: [{ type: #STANDARD, position: 46, qualifier: 'CAPEX', label: ' ' }]
+  @UI.hidden: #( IsPartially )
+  
+  partially;
+@UI.fieldGroup: [{ type: #STANDARD, position: 44, qualifier: 'CAPEX', label: 'Once the equipment will be brought into service, where will its physical location be?' }]
+  @UI.hidden: #( IsAsset2Type )
+// @UI.multiLineText: true
+//  @UI.fieldGroup: [{ position: 44, qualifier: 'CAPEX', label: 'Once the equipment will be brought into service, where will its physical location be?' }]
+ // AssemblyLocNo;
+  AssemblyLocNo;
+
+@UI.fieldGroup: [{ type: #STANDARD, position: 45, qualifier: 'CAPEX', label: 'Is it internal employees writing the code or do we hire consultants to write it?' }]
+  @UI.hidden: #( IsCodeType )
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'ZC_R2R_PIR_CODE', element: 'Value' } }]     
+  
+   @UI.textArrangement: #TEXT_ONLY
+  CodeBy;
+  // Actions for the Object Page footer
+  @UI.identification: [
+  {
+    importance: #HIGH,
+    label: 'Submit',
+    dataAction: 'submitPIR',
+    type: #FOR_ACTION,
+    position: 1
+  },
+  {
+    importance: #MEDIUM,
+    label: 'Reset',
+    dataAction: 'resetPIR',
+    type: #FOR_ACTION,
+    position: 2
+  }
+  ]
+  Status; // Use a status field for the actions to be tied to
+  
+//  WBSType;
+//  ZProgram;
+//  ProfitCenter;
+//  Controling;
+//  TicketCreatedDate;
+//  FirstUseDate;
+//  OUTCOMEDESC;
+//  LocalLastChangedAt;
+//  LastChangedAt;
+//
+//  /* Associations */
+//  // The @UI.lineItem annotation on the association is what enables the upload functionality.
+//  @UI.lineItem: [{ type: #FOR_ASSOCIATION, label: 'Attachments' }]
+//  _Attachments;
+//  _RequestedFor;
+//  _ProjectManager;
+//  _SecondApprover;
+//  _Entity;
+//  _CostCenter;
+//  _Currency;
+}

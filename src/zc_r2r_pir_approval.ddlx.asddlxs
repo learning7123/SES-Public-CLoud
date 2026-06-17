@@ -1,0 +1,139 @@
+// ZC_R2R_PIR_REG.ddlx
+// This is the metadata extension for the consumption view ZC_R2R_PIR_REG.
+// It contains UI annotations to define the Fiori Elements user interface.
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'PIR Registration',
+        typeNamePlural: 'PIR Registrations',
+        title: {
+            type: #STANDARD,
+            label: 'Project ID',
+            value: 'ProjectId'
+        },
+        description: {
+            value: 'ProjectName'
+        }
+    }
+//    presentationVariant: {
+//        sortOrder: [{ by: 'LastChangedAt', direction: #DESC }],
+//        visualizations: [{ type: #AS_COLLECTION, content: #PIRRegTable }]
+//    }
+}
+annotate view ZI_R2R_PIR_REG with {
+
+  @UI: {
+      lineItem: [
+          { position: 10, importance: #HIGH, label: 'Project ID' },
+          { position: 20, importance: #HIGH, label: 'Project Name' },
+          { position: 30, importance: #MEDIUM, label: 'Status' }
+      ]
+  }
+  ProjectId;
+
+  @UI: {
+      lineItem: [ { position: 20, importance: #HIGH } ],
+      selectionField: [{ position: 10 }]
+  }
+  ProjectName;
+
+  @UI.hidden: true
+  RequestedFor;
+
+  @UI: {
+      lineItem: [ { position: 30, importance: #HIGH } ],
+      selectionField: [{ position: 20 }]
+  }
+  Status;
+
+  // --- Actions ---
+  @UI: {
+      lineItem: [{
+          type: #FOR_ACTION,
+          dataAction: 'approve',
+          label: 'Approve',
+          position: 100
+      }],
+      identification: [{
+          type: #FOR_ACTION,
+          dataAction: 'approve',
+          label: 'Approve',
+          position: 100
+      }]
+  }
+//  @UI: {
+//      lineItem: [{
+//          type: #FOR_ACTION,
+//          dataAction: 'reject',
+//          label: 'Reject',
+//          position: 110
+//      }],
+//      identification: [{
+//          type: #FOR_ACTION,
+//          dataAction: 'reject',
+//          label: 'Reject',
+//          position: 110
+//      }]
+//  }
+//  @UI: {
+//      lineItem: [{
+//          type: #FOR_ACTION,
+//          dataAction: 'requestMoreInfo',
+//          label: 'Request Addtl. Info',
+//          position: 120
+//      }],
+//      identification: [{
+//          type: #FOR_ACTION,
+//          dataAction: 'requestMoreInfo',
+//          label: 'Request Addtl. Info',
+//          position: 120
+//      }]
+//  }
+//  @UI: {
+//      lineItem: [{
+//          type: #FOR_ACTION,
+//          dataAction: 'edit',
+//          label: 'Edit',
+//          position: 130
+//      }],
+//      identification: [{
+//          type: #FOR_ACTION,
+//          dataAction: 'edit',
+//          label: 'Edit',
+//          position: 130
+//      }]
+//  }
+
+  // --- Object Page Sections ---
+  @UI: {
+    facet: [
+      {
+        id: 'GeneralInfo',
+        purpose: #STANDARD,
+        type: #COLLECTION,
+        label: 'General Information',
+        position: 10
+     //   identification: [ { position: 10, label: 'General Information', purpose: #STANDARD } ]
+      },
+      {
+        id: 'HeaderData',
+        parentId: 'GeneralInfo',
+        purpose: #STANDARD,
+        type: #FIELDGROUP_REFERENCE,
+        label: 'Header Data',
+        position: 10,
+        targetQualifier: 'HeaderData'
+      }
+    ]
+  }
+  PirUuid;
+
+//  @UI.fieldGroup: [{ qualifier: 'HeaderData', position: 10, label: 'Project ID' }]
+//  ProjectId;
+//
+//  @UI.fieldGroup: [{ qualifier: 'HeaderData', position: 20, label: 'Project Name' }]
+//  ProjectName;
+//
+//  @UI.fieldGroup: [{ qualifier: 'HeaderData', position: 30, label: 'Status' }]
+//  Status;
+}

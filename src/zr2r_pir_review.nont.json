@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type ZR2R_PIR_REVIEW",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZR2R_PIR_REVIEW",
+  "sapObjectType": "ZR2R_PIR_REVIEW",
+  "rootNode": true
+}

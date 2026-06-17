@@ -1,0 +1,68 @@
+// This is a sample annotation file for a separate attachment entity.
+// It is intended to be used with the association _Attachments
+// in your main CDS view ZR2R_PIR_REG.
+// The entity name for the attachments is assumed to be ZR2R_PIR_REG_ATTACHMENT.
+
+@EndUserText.label: 'PIR Attachments'
+@Metadata.layer: #CUSTOMER
+//@ObjectModel.dataCategory: #ATTACHMENT
+
+annotate entity ZC_r2r_pir_att with
+{
+  
+   @UI.facet: [
+    {
+      id: 'General',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 10,
+      label: 'General Information'
+    },
+    {
+      type: #FIELDGROUP_REFERENCE,
+      position: 10,
+      targetQualifier: 'BasicInfo',
+      parentId: 'General'
+    }
+  ]
+
+  // Field Group definition
+//  @UI.fieldGroup: [{
+//    qualifier: 'BasicInfo',
+//    position: 10,
+//    label: 'Basic Attachment Details'
+//  }]
+//  @UI.lineItem: [{ position: 10, label: 'File Name', importance: #HIGH }]
+//  @UI.identification: [{ position: 10, label: 'File Name' }]
+//  @EndUserText.label: 'File Name'
+//  ZzfileName;
+//
+//  @UI.fieldGroup: [{
+//    qualifier: 'BasicInfo',
+//    position: 20
+//  }]
+//  @UI.lineItem: [{ position: 20, label: 'File Type', importance: #HIGH }]
+//  @UI.identification: [{ position: 20, label: 'File Type' }]
+//  @EndUserText.label: 'File Type'
+//  ZzfileType;
+
+//@UI.fieldGroup: [{
+//    qualifier: 'BasicInfo',
+//    position: 20
+//  }]
+//  @UI.lineItem: [{ position: 20, label: 'Project ID', importance: #HIGH }]
+//  @UI.identification: [{ position: 20, label: 'Project ID' }]
+//  @EndUserText.label: 'Project ID'
+//  ProjectID;
+   @UI.fieldGroup: [{
+    qualifier: 'BasicInfo',
+    position: 30
+  }]
+  @UI.lineItem: [{ position: 30, label: 'File Upload', importance: #HIGH }]
+  @UI.identification: [{ position: 30, label: 'File Upload' }]
+  @EndUserText.label: 'File Upload'
+  Zzattachment;
+
+  
+ 
+  
+}

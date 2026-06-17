@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_R2R_PIR_REVIEW'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_R2R_PIR_REVIEW'
+  }
+}
+define service ZUI_R2R_PIR_REVIEW_O4 provider contracts odata_v4_ui {
+  expose ZC_R2R_PIR_REVIEW;
+}

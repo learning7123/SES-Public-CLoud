@@ -1,0 +1,69 @@
+managed implementation in class ZBP_R_R2R_PIR_REVIEW unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_R2R_PIR_REVIEW alias ZrR2rPirReview
+persistent table ZR2R_PIR_REVIEW
+extensible
+draft table ZR2R_PIR_RVIEW_D
+etag master Locallastchanged
+lock master total etag Lastchanged
+authorization master( global )
+{
+  field ( mandatory : create )
+   Zzdepartment,
+   Zzteam;
+
+  field ( readonly )
+   Piruuid,
+   Createdby,
+   Changedby,
+   Locallastchanged,
+   Lastchanged;
+
+  field ( numbering : managed )
+   Piruuid;
+
+  field ( readonly : update )
+   Zzdepartment,
+   Zzteam;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZR2R_PIR_REVIEW corresponding extensible
+  {
+    Zzdepartment = zzdepartment;
+    Zzteam = zzteam;
+    Piruuid = piruuid;
+    Zzpid = zzpid;
+    Zzteamdesc = zzteamdesc;
+    Zzdeptdesc = zzdeptdesc;
+    Zzfpa1 = zzfpa1;
+    Zzfpa2 = zzfpa2;
+    Zzfpa3 = zzfpa3;
+    Zzfpa4 = zzfpa4;
+    Zzfpa5 = zzfpa5;
+    Zzfpa6 = zzfpa6;
+    Zzcontroling1 = zzcontroling1;
+    Zzcontroling2 = zzcontroling2;
+    Zzcontroling3 = zzcontroling3;
+    Zzcontroling4 = zzcontroling4;
+    Zzcontroling5 = zzcontroling5;
+    Zzcontroling6 = zzcontroling6;
+    Zzadmin = zzadmin;
+    Createdby = createdby;
+    Changedby = changedby;
+    Locallastchanged = locallastchanged;
+    Lastchanged = lastchanged;
+  }
+
+}

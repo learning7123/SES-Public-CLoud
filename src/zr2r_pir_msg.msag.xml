@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZR2R_PIR_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Message class for PIR</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Attachment could not be left blank</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Please enter a value for field: Entity</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Please enter a value for field: Team</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Please enter a value for field: Department</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Please enter a value for field: Project Type</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Please enter a value for field: Project Name</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Please enter a value for field: Project Manager</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Please enter a value for field: Second Approver</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Please enter a value for field: Project Description</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Please enter a value for field: Ticket Created Date</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Please enter a value for field: Expected In-Service Date</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Please enter a value for field: Included in approved budget</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Please enter a value for field: Project Outcome</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Please enter a value for field: WBS Element</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Please enter a value for field: Used for more than one year?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>Please enter a value for field: Creation of tangible assets?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Please enter a value for field: Assembled at final location?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Please enter a value for field: Physical location</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Please enter a value for field: Expected usage span</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>Please enter a value for field: Software-as-a-Service?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Please enter a value for field: Code written by</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>Please enter a value for field: Type of code</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>Please enter a value for field: Budget Amount</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>Attachment could not be left blank</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>025</MSGNR>
+     <TEXT>Please enter Request For Details.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>026</MSGNR>
+     <TEXT>Please Fill Currency for the Budget Amount</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>027</MSGNR>
+     <TEXT>Please fill Is there a related SES-TN number?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>028</MSGNR>
+     <TEXT>Please Fill Is this relating to Pre Sales Activities?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>029</MSGNR>
+     <TEXT>Please fill Has the customer contract been signed yet?</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>030</MSGNR>
+     <TEXT>Please fill Provide the SES-TN number</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>031</MSGNR>
+     <TEXT>Attachments can be PDF,Image,Text</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZR2R_PIR_MSG</ARBGB>
+     <MSGNR>032</MSGNR>
+     <TEXT>Expected In Service date should be Greater than the Ticket Creation Date</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_R2R_PIR_REVIEW'
+@MappingRole: true
+define role ZC_R2R_PIR_REVIEW {
+  grant select on ZC_R2R_PIR_REVIEW
+  where INHERITING CONDITIONS FROM ENTITY ZR_R2R_PIR_REVIEW REPLACING { ROOT WITH _BaseEntity };
+}

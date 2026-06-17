@@ -1,0 +1,240 @@
+
+managed implementation in class zbp_r2r_pir_reg unique;
+
+strict ( 1 );
+with draft;
+
+define behavior for ZR2R_PIR_REG alias PIRREG
+persistent table zr2r_pir_details
+draft table zr2r_pir_det_d
+with additional save
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+//etag master <field_name>
+{
+
+field ( readonly ) createdby,  changedby, changedon;
+
+determination setVisibility on modify { field ProjectType, PartOfExistingProject, CustomerRelated, AssetTouched, CodeText, VmInvolved, entity;  }
+  side effects { field ProjectType affects field IsProjectType;
+                field PartOfExistingProject affects field IsExistingType;
+                field CustomerRelated affects field IsCustomerType;
+                field AssetTouched affects  field ( IsAsset2Type, IsAssetType, IsCodeType );
+                field AssemblyLoc affects field IsPartially;
+            //    field IsAsset2Type affects field IsAssetType;
+                field CodeText affects field IsCodeType;
+                field VmInvolved affects field IsOneYearType;
+                field ExstTN affects field IsSESType;
+                field entity affects field currency; }
+
+
+draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+   {
+    validation validate_mandatory_field;
+  }
+
+  validation validate_mandatory_field on save
+  { create; update; field requestedfor,
+entity,
+team,
+department,
+ProjectType,
+ProjectName,
+ProjectManager,
+SecondApprover,
+ProjectDescription,
+TicketCreatedDate,
+ExpectedInServiceDate,
+BudgIncl,
+ ProjectOutcome,
+ WBSElement,
+ VmInvolved,
+ AssetTouched,
+ AssemblyLoc,
+ AssemblyLocNo,
+ UsageSpan,
+ saas,
+ CodeBy,
+ CodeText,
+ Currency,
+ sestn,
+ ExstTN,
+ presales,
+ CustContSign,
+
+BudgetAmount;
+
+    }
+
+  create   { default function GetDefaultsForCreate;  }
+//
+  update ( precheck );
+
+  delete;
+  field ( readonly, numbering : managed ) uuid;
+  field ( readonly ) ProjectID, context;
+  determination GetRequestID on save { create; }
+
+ determination set_dept_team_desc on save { create; }
+
+  association _Attachments { create; }
+  field ( features : instance ) ProjectDescription;
+field ( mandatory )
+RequestedFor,
+entity,
+team,
+department,
+ProjectType,
+ProjectName,
+ProjectManager,
+SecondApprover,
+ProjectDescription,
+TicketCreatedDate,
+ExpectedInServiceDate,
+BudgIncl,
+ ProjectOutcome,
+ WBSElement,
+ VmInvolved,
+ AssetTouched,
+ AssemblyLoc,
+ AssemblyLocNo,
+ UsageSpan,
+ saas,
+ CodeBy,
+ CodeText,
+ Currency,
+  sestn,
+ ExstTN,
+ presales,
+ CustContSign,
+BudgetAmount;
+
+
+ action ( features : instance ) Approve
+    parameter Z_r2r_pir_param; // result [1] $self;
+  action ( features : instance ) Reject
+    parameter Z_r2r_pir_param; // result [1] $self;
+    action ( features : instance ) RequestAdditionalDetail
+    parameter Z_r2r_pir_param; // result [1] $self;
+    action ( authorization : instance ) editPIR ;// result [1] $self;
+
+  mapping for zr2r_pir_details
+  {
+
+  uuid = piruuid;
+      ProjectID = zzproj_id;
+      ProjectName = zzprj_name;
+      RequestedFor = zzrequested_for;
+      ProjectType = zztype;
+      SubType = zzsub_type;
+      Entity = zzentity;
+      Department = zzdepartment;
+      DeptDesc = zzdeptdesc;
+      Team = zzteam;
+      TeamDesc = zzteamdesc;
+      ProjectManager = zzprj_manager;
+      SecondApprover = zzcc_owner;
+      CostCenter = zzccenter;
+      ProjectDescription = zzprj_desc;
+      PartOfExistingProject = zzexprj_flag;
+      WBSElement = zzwbs_element;
+      StartDate = zzstart_date;
+      ExpectedInServiceDate = zzend_date;
+      BudgetAmount = zzbudget_amount;
+      Currency = zzcurrency;
+      BudgIncl = zzbudg_incl;
+      VmInvolved = zzvm_invlv;
+      Information = zzinformation;
+      AssetTouched = zzasset_touched;
+      AssetLocation = zzasset_location;
+      ProjectOutcome = zzprj_outcome;
+   //   PartOfExistingProject = zzuse_oneyear;
+      ExstTN = zzexst_tn;
+      SesTN = zzses_tn;
+      RelCP = zzrel_cp;
+      CPWBSElement = zzcp_wbs;
+      PreSales = zzpresales;
+      ProfitSegment = zzprof_segment;
+      Status = zzstatus;
+      FPReviewer = zzfpreviewer;
+      CoreReviewer = zzcoreviewer;
+      Lifecycle = zzlifecycle;
+      CreatedBy = zzcreated_by;
+      TicketCreatedDate = zzcreated_on;
+      ChangedBy = zzchanged_by;
+      ChangedOn = zzchanged_on;
+      CustomerRelated = zzcust_flag;
+      CodeText = zzcodetext;
+      CodeBy = zzcodeby;
+      SAAS = zzsaas;
+      ResultAsset = zzresultasset;
+      CustContSign = zzcustcontsign;
+      BusinessRationale = zzbusirationale;
+      AssemblyLoc = zzassemloc;
+      AssemblyLocNo = zzassemlocno;
+      WBSType = zzwbs_type;
+      ZProgram = zzprogram;
+      ProfitCenter = zzprof_center;
+      Controling = zzcontroling;
+      FirstUseDate = zzfirst_usedate;
+      LocalLastChangedAt = locallastchangedat;
+      LastChangedAt = lastchangedat;
+      fullname      = fullname;
+      pmname        = pmname;
+      saname        = saname;
+      departmenttext = departmenttext;
+      teamtext = teamtext;
+      outdesc = outdesc;
+      finalvh = finalvh;
+      codedesc = codedesc;
+      sesdesc = sesdesc;
+       buddesc =  buddesc;
+       presalesdesc = presalesdesc;
+       exstdesc = exstdesc;
+       ccsigndesc = ccsigndesc;
+       saasdesc = saasdesc;
+       vmdesc = vmdesc;
+       poedesc = poedesc;
+       assetdesc =assetdesc;
+       crdesc = crdesc;
+       UsageSpan = zzuse_span;
+       projecttext    = projecttext;
+       partially = zzpartially;
+
+  }
+}
+
+define behavior for ZC_R2R_ATT alias PIRATT// implementation in class zcl_pir_att unique
+persistent table zr2r_pir_attmnt
+draft table zr2r_pir_att_d
+lock dependent by _Reg
+authorization dependent by _Reg
+
+//etag master <field_name>
+{
+mapping for zr2r_pir_attmnt
+  {
+    uuid = piruuid;
+    ProjectID = zzproj_id;
+    attid = attid;
+    Zzcounter = zzcounter;
+    ZzfileName = zzfile_name;
+    zzfiletype = zzfile_type;
+    Zzattachment = zzattachment;
+  }
+
+  update;
+  delete;
+  //field ( mandatory : create ) zzattachment;
+  field ( readonly ) ProjectID, Zzcounter, uuid;
+ field ( readonly, numbering : managed ) attid;
+
+ validation validate_mandatory_Attach on save { create; update; field zzAttachment; }
+
+  association _Reg;
+}

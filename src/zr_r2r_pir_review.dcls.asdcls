@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_R2R_PIR_REVIEW'
+@MappingRole: true
+define role ZR_R2R_PIR_REVIEW {
+  grant select on ZR_R2R_PIR_REVIEW
+  where TRUE;
+}
